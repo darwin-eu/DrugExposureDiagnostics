@@ -35,7 +35,8 @@ exposure duration and the quantity. Possible options are "missing",
 "exposureDuration", "type", "route", "provider", "sourceConcept", "daysSupply",
 "verbatimEndDate", "dose", "sig", "quantity", "daysBetween" and "diagnosticsSummary"
 The "provider" check requires the provider table and reports the fraction of
-sampled ingredient records in each group, including missing or unmatched IDs.}
+sampled ingredient records in each group, including missing or unmatched IDs.
+It also reports each provider's specialty concept ID and name.}
 
 \item{minCellCount}{minimum number of events to report- results
 lower than this will be obscured. If 0 all results will be reported.}

@@ -21,7 +21,7 @@ getDrugProviders(
 \item{sampleSize}{the sample size given in execute checks}
 }
 \value{
-a table with the drug exposure providers
+a table with provider identifiers, names and specialty concepts
 }
 \description{
 Get drug exposure providers

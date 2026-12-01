@@ -27,6 +27,7 @@
 #' "verbatimEndDate", "dose", "sig", "quantity", "daysBetween" and "diagnosticsSummary"
 #' The "provider" check requires the provider table and reports the fraction of
 #' sampled ingredient records in each group, including missing or unmatched IDs.
+#' It also reports each provider's specialty concept ID and name.
 #' @param minCellCount minimum number of events to report- results
 #' lower than this will be obscured. If 0 all results will be reported.
 #' @param sample the number of samples, default 10.000. The `daysBetween` check

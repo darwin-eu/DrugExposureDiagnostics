@@ -239,6 +239,20 @@ dataPlotPanel <- R6::R6Class(
           )
         })
 
+        output$providerPlotPickerUI <- renderUI({
+          choices <- c("Provider name" = "provider")
+          if ("specialty_concept_name" %in% names(private$.data)) {
+            choices <- c(choices, "Specialty name" = "specialty")
+          }
+          shinyWidgets::pickerInput(
+            inputId = shiny::NS(private$.namespace, "providerPlotPicker"),
+            label = "Show",
+            choices = choices,
+            selected = "provider",
+            multiple = FALSE
+          )
+        })
+
         getPlotData <- reactive({
           result <- NULL
           databases <- input$plotDbPicker
@@ -281,7 +295,8 @@ dataPlotPanel <- R6::R6Class(
             output$plot <- plotly::renderPlotly({
               plotData <- getPlotTabData()
               if (!is.null(plotData) && nrow(plotData) > 0) {
-                plot <- private$createChart(plotData, input$plotVariablePicker, input$top_n, input$perc)
+                plotVariable <- if (private$.id == "drugProviders") input$providerPlotPicker else input$plotVariablePicker
+                plot <- private$createChart(plotData, plotVariable, input$top_n, input$perc)
                 plotly::ggplotly(plot, tooltip = c("text"))
               }
             })
@@ -398,9 +413,18 @@ dataPlotPanel <- R6::R6Class(
             private$filterTopN(topN) %>%
             private$createBarChart()
         } else if (private$.id == "drugProviders") {
+          if (identical(variable, "specialty") && "specialty_concept_name" %in% names(data)) {
+            data <- data %>%
+              dplyr::mutate(variable = dplyr::coalesce(.data$specialty_concept_name, "Unknown")) %>%
+              dplyr::group_by(database_id, ingredient_id, ingredient, variable) %>%
+              dplyr::summarise(count = sum(n_records), .groups = "drop") %>%
+              dplyr::filter(!is.na(count))
+          } else {
+            data <- data %>%
+              dplyr::mutate(variable = paste0(dplyr::coalesce(.data$provider_name, "Unknown"), " (", dplyr::coalesce(as.character(.data$provider_id), "NA"), ")")) %>%
+              dplyr::rename(count = n_records)
+          }
           data %>%
-            dplyr::mutate(variable = paste0(dplyr::coalesce(.data$provider_name, "Unknown"), " (", dplyr::coalesce(as.character(.data$provider_id), "NA"), ")")) %>%
-            dplyr::rename(count = n_records) %>%
             private$filterTopN(topN) %>%
             private$createBarChart()
         } else if (private$.id == "drugSourceConcepts") {
@@ -979,6 +1003,15 @@ dataPlotPanel <- R6::R6Class(
         shiny::column(width = 3, shiny::uiOutput(shiny::NS(private$.namespace, "plotIngredientPickerUI"))),
         topNCol
       )
+
+      if (private$.id == "drugProviders") {
+        plotFilterRow <- shiny::fluidRow(
+          shiny::column(width = 3, shiny::uiOutput(shiny::NS(private$.namespace, "plotDbPickerUI"))),
+          shiny::column(width = 3, shiny::uiOutput(shiny::NS(private$.namespace, "plotIngredientPickerUI"))),
+          shiny::column(width = 2, shiny::uiOutput(shiny::NS(private$.namespace, "providerPlotPickerUI"))),
+          topNCol
+        )
+      }
 
       if (private$.plotPercentage) {
         if (private$.id == "drugVariablesMissing" || private$.id == "ingredientConcepts") {

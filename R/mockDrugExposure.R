@@ -33,7 +33,7 @@
 #' @param denom_unit vector of possible numerator unit type drug strength table representing milligram, milliliter and hour
 #' @param num_val vector of possible numeric numerator denominator value drug strength table
 #' @param seed seed to make results reproducible
-#' @param provider optional provider table; defaults to synthetic providers
+#' @param provider optional provider table; defaults to synthetic providers with example specialties
 #'
 #' @return CDMConnector CDM reference object to duckdb database with mock data include  concept_ancestor, concept, drug_strength, drug_exposure and provider tables
 #' @export
@@ -123,6 +123,16 @@ mockDrugExposure <- function(drug_exposure = NULL,
         valid_end_date = c(rep(as.Date("2099-12-31"), 11)),
         invalid_reason = as.character(c(rep(NA, 11)))
       )
+    # Synthetic concept identifiers and names are for demonstration only.
+    concept <- rbind(concept, data.frame(
+      concept_id = c(2000000001L, 2000000002L),
+      concept_name = c("Example general practice", "Example cardiology"),
+      domain_id = "Provider", vocabulary_id = "Mock",
+      concept_class_id = "Specialty", standard_concept = "S",
+      concept_code = c("mock-specialty-1", "mock-specialty-2"),
+      valid_start_date = as.Date("1970-01-01"),
+      valid_end_date = as.Date("2099-12-31"), invalid_reason = NA_character_
+    ))
   }
 
   if (is.null(concept_relationship)) {
@@ -193,7 +203,8 @@ mockDrugExposure <- function(drug_exposure = NULL,
       provider_name = c("Alex Morgan", "Jamie Patel", "Taylor Chen",
                         "Jordan Williams", "Samira Ahmed"),
       npi = NA_character_, dea = NA_character_,
-      specialty_concept_id = 0L, care_site_id = NA_integer_,
+      specialty_concept_id = c(2000000001L, 2000000002L, 2000000001L, 2000000002L, 0L),
+      care_site_id = NA_integer_,
       year_of_birth = NA_integer_, gender_concept_id = 0L,
       provider_source_value = paste0("provider_", 1:5),
       specialty_source_value = NA_character_, specialty_source_concept_id = 0L,

@@ -225,6 +225,10 @@ test_that("mock providers are linked to generated records", {
   expect_true(all(stats::na.omit(records$provider_id) %in% providers$provider_id))
   expect_true(anyNA(records$provider_id))
   expect_gt(dplyr::n_distinct(stats::na.omit(records$provider_id)), 1)
+  concepts <- dplyr::collect(cdm$concept)
+  specialty_names <- concepts$concept_name[match(providers$specialty_concept_id, concepts$concept_id)]
+  expect_equal(specialty_names, c("Example general practice", "Example cardiology",
+                                  "Example general practice", "Example cardiology", NA))
 })
 
 test_that("custom providers are used by generated records", {

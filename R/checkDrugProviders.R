@@ -21,7 +21,7 @@
 #' @param byConcept by individual drug Concept
 #' @param sampleSize the sample size given in execute checks
 #'
-#' @return a table with the drug exposure providers
+#' @return a table with provider identifiers, names and specialty concepts
 getDrugProviders <- function(cdm,
                           drugRecordsTable = "ingredient_drug_records",
                           byConcept = TRUE,
@@ -51,6 +51,7 @@ getDrugProviders <- function(cdm,
     dplyr::pull()
 
   checkTableExists(cdm = cdm, tableName = "provider", messageStore = errorMessage)
+  checkTableExists(cdm = cdm, tableName = "concept", messageStore = errorMessage)
   checkmate::reportAssertions(collection = errorMessage)
 
   summ <- cdm[[drugRecordsTable]] %>%
@@ -64,14 +65,21 @@ getDrugProviders <- function(cdm,
     dplyr::mutate(proportion_records = .data$n_records / .env$total) %>%
     dplyr::left_join(
       cdm$provider %>%
-        dplyr::select("provider_id", "provider_name"),
+        dplyr::select("provider_id", "provider_name", "specialty_concept_id"),
       by = "provider_id"
+    ) %>%
+    dplyr::left_join(
+      cdm$concept %>%
+        dplyr::select("specialty_concept_id" = "concept_id",
+                      "specialty_concept_name" = "concept_name"),
+      by = "specialty_concept_id"
     ) %>%
     dplyr::select(tidyselect::any_of(
       c(
         "drug_concept_id", "drug",
         "ingredient_concept_id", "ingredient",
         "provider_id", "provider_name",
+        "specialty_concept_id", "specialty_concept_name",
         "n_records", "n_sample", "n_person", "proportion_records"
       )
     ))

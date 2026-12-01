@@ -60,7 +60,7 @@ mockDrugExposure(
 
 \item{seed}{seed to make results reproducible}
 
-\item{provider}{optional provider table; defaults to synthetic providers}
+\item{provider}{optional provider table; defaults to synthetic providers with example specialties}
 }
 \value{
 CDMConnector CDM reference object to duckdb database with mock data include  concept_ancestor, concept, drug_strength, drug_exposure and provider tables
