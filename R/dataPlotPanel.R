@@ -239,6 +239,20 @@ dataPlotPanel <- R6::R6Class(
           )
         })
 
+        output$providerPlotPickerUI <- renderUI({
+          choices <- c("Provider name" = "provider")
+          if ("specialty_concept_name" %in% names(private$.data)) {
+            choices <- c(choices, "Specialty name" = "specialty")
+          }
+          shinyWidgets::pickerInput(
+            inputId = shiny::NS(private$.namespace, "providerPlotPicker"),
+            label = "Show",
+            choices = choices,
+            selected = "provider",
+            multiple = FALSE
+          )
+        })
+
         getPlotData <- reactive({
           result <- NULL
           databases <- input$plotDbPicker
@@ -281,7 +295,8 @@ dataPlotPanel <- R6::R6Class(
             output$plot <- plotly::renderPlotly({
               plotData <- getPlotTabData()
               if (!is.null(plotData) && nrow(plotData) > 0) {
-                plot <- private$createChart(plotData, input$plotVariablePicker, input$top_n, input$perc)
+                plotVariable <- if (private$.id == "drugProviders") input$providerPlotPicker else input$plotVariablePicker
+                plot <- private$createChart(plotData, plotVariable, input$top_n, input$perc)
                 plotly::ggplotly(plot, tooltip = c("text"))
               }
             })
@@ -397,6 +412,23 @@ dataPlotPanel <- R6::R6Class(
             dplyr::rename(variable = drug_type, count = n_records) %>%
             private$filterTopN(topN) %>%
             private$createBarChart()
+        } else if (private$.id == "drugProviders") {
+          columnToUse <- if (isTRUE(asPercentage)) "perc_records" else "n_records"
+          xLabel <- if (isTRUE(asPercentage)) "Percentage" else "Count"
+          if (identical(variable, "specialty") && "specialty_concept_name" %in% names(data)) {
+            data <- data %>%
+              dplyr::mutate(variable = dplyr::coalesce(.data$specialty_concept_name, "Unknown")) %>%
+              dplyr::group_by(database_id, ingredient_id, ingredient, variable) %>%
+              dplyr::summarise(count = sum(.data[[columnToUse]]), .groups = "drop") %>%
+              dplyr::filter(!is.na(count))
+          } else {
+            data <- data %>%
+              dplyr::mutate(variable = paste0(dplyr::coalesce(.data$provider_name, "Unknown"), " (", dplyr::coalesce(as.character(.data$provider_id), "NA"), ")")) %>%
+              dplyr::rename(count = dplyr::all_of(columnToUse))
+          }
+          data %>%
+            private$filterTopN(topN) %>%
+            private$createBarChart(xLabel = xLabel)
         } else if (private$.id == "drugSourceConcepts") {
           data %>%
             dplyr::rename(variable = drug_source, count = n_records) %>%
@@ -974,7 +1006,17 @@ dataPlotPanel <- R6::R6Class(
         topNCol
       )
 
-      if (private$.plotPercentage) {
+      if (private$.id == "drugProviders") {
+        plotFilterRow <- shiny::fluidRow(
+          shiny::column(width = 3, shiny::uiOutput(shiny::NS(private$.namespace, "plotDbPickerUI"))),
+          shiny::column(width = 3, shiny::uiOutput(shiny::NS(private$.namespace, "plotIngredientPickerUI"))),
+          shiny::column(width = 2, shiny::uiOutput(shiny::NS(private$.namespace, "providerPlotPickerUI"))),
+          topNCol,
+          if (private$.plotPercentage) shiny::column(width = 2, shiny::tags$br(), shiny::tags$br(), shiny::checkboxInput(shiny::NS(private$.namespace, "perc"), label = "Percentage", value = TRUE))
+        )
+      }
+
+      if (private$.plotPercentage && private$.id != "drugProviders") {
         if (private$.id == "drugVariablesMissing" || private$.id == "ingredientConcepts") {
           plotFilterRow <- shiny::fluidRow(
             shiny::column(width = 3, shiny::uiOutput(shiny::NS(private$.namespace, "plotDbPickerUI"))),

@@ -1,5 +1,9 @@
 # DrugExposureDiagnostics (development version)
 
+# DrugExposureDiagnostics 1.3.0
+* Add provider check (#358)
+* Use tidy version of drug dose table (#342)
+
 # DrugExposureDiagnostics 1.2.1
 * Duckdb v2 compatibility (#356)
 

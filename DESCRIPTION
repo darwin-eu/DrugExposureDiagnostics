@@ -1,6 +1,6 @@
 Package: DrugExposureDiagnostics
 Title: Diagnostics for OMOP Common Data Model Drug Records
-Version: 1.2.1
+Version: 1.3.0
 Authors@R: c(
     person("Ger", "Inberg", email = "g.inberg@erasmusmc.nl", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-8993-8748")),
@@ -69,6 +69,7 @@ Collate:
     'checkDaysSupply.R'
     'checkDrugDose.R'
     'checkDrugExposureDuration.R'
+    'checkDrugProviders.R'
     'checkDrugQuantity.R'
     'checkDrugRoutes.R'
     'checkDrugSig.R'
