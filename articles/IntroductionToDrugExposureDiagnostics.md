@@ -32,7 +32,7 @@ Here we use the internal mock database.
 # )
 cdm <- mockDrugExposure()
 #> duckdb keeps downloaded extensions and secrets in a temporary directory:
-#> ℹ /tmp/Rtmpy8y9Ni/duckdb
+#> ℹ /tmp/RtmpGVyLc4/duckdb
 #> This is removed when the R session ends.
 #> • Extensions are re-downloaded each session.
 #> • Secrets are lost.
@@ -101,9 +101,9 @@ all_checks <- executeChecks(cdm,
 #>   q75, q95, min, max
 #> ! Table is collected to memory as not all requested estimates are supported on
 #>   the database side.
-#> → Start summary of data, at 2026-12-24 12:56:08.402107
+#> → Start summary of data, at 2026-12-24 15:30:57.586402
 #> 
-#> ✔ Summary finished, at 2026-12-24 12:56:08.662605
+#> ✔ Summary finished, at 2026-12-24 15:30:58.033959
 ```
 
 The `cdm` is the database reference of the OMOP CDM using the
