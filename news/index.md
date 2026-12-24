@@ -2,7 +2,16 @@
 
 ## DrugExposureDiagnostics (development version)
 
+## DrugExposureDiagnostics 1.3.0
+
+- Add provider check
+  ([\#358](https://github.com/darwin-eu/DrugExposureDiagnostics/issues/358))
+- Use tidy version of drug dose table
+  ([\#342](https://github.com/darwin-eu/DrugExposureDiagnostics/issues/342))
+
 ## DrugExposureDiagnostics 1.2.1
+
+CRAN release: 2026-10-20
 
 - Duckdb v2 compatibility
   ([\#356](https://github.com/darwin-eu/DrugExposureDiagnostics/issues/356))

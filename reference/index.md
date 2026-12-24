@@ -42,6 +42,8 @@
   : Get all options that can be passed to the "checks" parameter
 - [`getDrugMissings()`](https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugMissings.md)
   : Check missings in drug exposure records
+- [`getDrugProviders()`](https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugProviders.md)
+  : Get drug exposure providers
 - [`getDrugRecords()`](https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugRecords.md)
   : Drug exposure records for ingredients of interest
 - [`getDrugRoutes()`](https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugRoutes.md)

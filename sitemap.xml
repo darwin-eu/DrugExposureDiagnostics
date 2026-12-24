@@ -37,6 +37,7 @@
 <url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/executeChecksSingleIngredient.html</loc></url>
 <url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getAllCheckOptions.html</loc></url>
 <url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugMissings.html</loc></url>
+<url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugProviders.html</loc></url>
 <url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugRecords.html</loc></url>
 <url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugRoutes.html</loc></url>
 <url><loc>https://darwin-eu.github.io/DrugExposureDiagnostics/reference/getDrugSourceConcepts.html</loc></url>

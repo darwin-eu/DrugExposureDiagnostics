@@ -39,8 +39,9 @@ runBenchmarkExecuteSingleIngredient(
 
   the checks to be executed, by default the missing values, the exposure
   duration and the quantity. Possible options are "missing",
-  "exposureDuration", "type", "route", "sourceConcept", "daysSupply",
-  "verbatimEndDate", "dose", "sig", "quantity" and "diagnosticsSummary"
+  "exposureDuration", "type", "route", "provider", "sourceConcept",
+  "daysSupply", "verbatimEndDate", "dose", "sig", "quantity" and
+  "diagnosticsSummary"
 
 - minCellCount:
 

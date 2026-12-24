@@ -30,12 +30,12 @@ Source:
 
 Inberg G, Burn E, Burkard T (2026). *DrugExposureDiagnostics:
 Diagnostics for OMOP Common Data Model Drug Records*. R package version
-1.2.1, <https://darwin-eu.github.io/DrugExposureDiagnostics/>.
+1.3.0, <https://darwin-eu.github.io/DrugExposureDiagnostics/>.
 
     @Manual{,
       title = {DrugExposureDiagnostics: Diagnostics for OMOP Common Data Model Drug Records},
       author = {Ger Inberg and Edward Burn and Theresa Burkard},
       year = {2026},
-      note = {R package version 1.2.1},
+      note = {R package version 1.3.0},
       url = {https://darwin-eu.github.io/DrugExposureDiagnostics/},
     }

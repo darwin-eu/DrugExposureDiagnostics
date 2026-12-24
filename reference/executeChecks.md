@@ -43,9 +43,12 @@ executeChecks(
 
   the checks to be executed, by default the missing values, the exposure
   duration and the quantity. Possible options are "missing",
-  "exposureDuration", "type", "route", "sourceConcept", "daysSupply",
-  "verbatimEndDate", "dose", "sig", "quantity", "daysBetween" and
-  "diagnosticsSummary"
+  "exposureDuration", "type", "route", "provider", "sourceConcept",
+  "daysSupply", "verbatimEndDate", "dose", "sig", "quantity",
+  "daysBetween" and "diagnosticsSummary" The "provider" check requires
+  the provider table and reports the fraction of sampled ingredient
+  records in each group, including missing or unmatched IDs. It also
+  reports each provider's specialty concept ID and name.
 
 - minCellCount:
 
